@@ -1,43 +1,62 @@
 package BinaryTrees;
+
 public  class test {
     static class Node {
-        int data;
-        Node left, right;
-        Node(int data){
-            this.data = data;
+        int val;
+        Node left, right, next;
+
+        Node( int val) {
+            this.val = val;
         }
     }
-    public static Node buildTree (int[]nums, int start, int end){
-        if(start > end){
-            return null;      // Means basically we have finished exploring a particular Node. So propagate your way up the recursion stack
+    private static Node findLCA(Node root, Node p, Node q) {
+        if(root == null) return null;
+
+        if(p.val < root.val && q.val < root.val){
+            return findLCA(root.left,p,q);
         }
-
-        int mid = start + (end - start) / 2;
-        Node root = new Node(nums[mid]);    // Set a current element inside our array as the Mid Value.
-
-        root.left = buildTree(nums, start , mid - 1 );
-        root.right = buildTree(nums, mid + 1, end);
-
-        return root;   ///  Returns the current root along with its completed left and right subtrees to the previous recursive call.
-    }
-    public static void inorder(Node root){
-        if(root == null){
-            return;
+        if(p.val > root.val && q.val > root.val){
+            return findLCA(root.right,p,q);
         }
-        inorder(root.left);
-        System.out.println(root.data);
-        inorder(root.right);
+        return root; // Basically p and q lies in either sides of the current root or the current root itself is on of the targets. i.e p/q.
     }
+
 
     public static void main(String[] args) {
 
-        int[] nums = {-10, -3, 0, 5, 9};
-        Node root = buildTree(nums, 0, nums.length - 1);
-        System.out.println("Inorder Traversal:");
-        inorder(root);
+/*                 6
+                /    \
+               2       8
+              / \     / \
+             0   4   7   9
+                / \
+               3   5
 
+       p = 2, q = 4     LCA = 2  */
+
+        Node root = new Node(6);
+        root.left = new Node(2);
+        root.right = new Node(8);
+
+        root.left.left = new Node(0);
+        root.left.right = new Node(4);
+        root.left.right.left = new Node(3);
+        root.left.right.right = new Node(5);
+
+        root.right.left = new Node(7);
+        root.right.right = new Node(9);
+
+        Node p = root.left.right.left;
+        System.out.println(p.val);
+        Node q = root.left.right.right;
+        System.out.println(q.val);
+
+        Node ans = findLCA(root, p, q);
+        System.out.println(ans.val);
     }
+
 }
+
 
 
 

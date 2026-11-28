@@ -15,15 +15,14 @@ public class KthSmallestBST {
 
         if(root.left != null){
             int leftAns = KthSmallest(root.left,k);
-            if(leftAns != -1){        /// Basically means if we have found the Kth Element on the left subtree.
+            if(leftAns != -1){        /// Basically means if we have found the Kth Element on the left subtree. The other nodes are returning -1 when they don't find k in their Nodes.
                 return leftAns;
             }
         }
-        track = track + 1;           /// I've to increment my track to remember how many nodes have been visited so far.
-
         if (track + 1 == k){         /// Basically means we have found the ans at the Root level.
             return root.data;
         }
+        track = track + 1;           /// I've to increment my track to remember how many nodes have been visited so far.
 
         if(root.right != null){
             int rightAns = KthSmallest(root.right,k);
