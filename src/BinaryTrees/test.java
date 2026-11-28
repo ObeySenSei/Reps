@@ -1,5 +1,4 @@
 package BinaryTrees;
-
 public  class test {
     static class Node {
         int data;
@@ -8,84 +7,35 @@ public  class test {
             this.data = data;
         }
     }
-    public static Node lowestCommonAncestor (Node root, Node p, Node q){
-        if(root==null || root==p || root ==q){
-            return root;
+    public static Node buildTree (int[]nums, int start, int end){
+        if(start > end){
+            return null;      // Means basically we have finished exploring a particular Node. So propagate your way up the recursion stack
         }
-        Node leftTreeCheck = lowestCommonAncestor(root.left,p,q);
-        Node rightTreeCheck = lowestCommonAncestor(root.right,p,q);
 
-        if (leftTreeCheck != null && rightTreeCheck != null){
-            return root;
+        int mid = start + (end - start) / 2;
+        Node root = new Node(nums[mid]);    // Set a current element inside our array as the Mid Value.
+
+        root.left = buildTree(nums, start , mid - 1 );
+        root.right = buildTree(nums, mid + 1, end);
+
+        return root;   ///  Returns the current root along with its completed left and right subtrees to the previous recursive call.
+    }
+    public static void inorder(Node root){
+        if(root == null){
+            return;
         }
-        if(leftTreeCheck!=null){
-            return leftTreeCheck;
-        } else {
-            return rightTreeCheck;
-        }
+        inorder(root.left);
+        System.out.println(root.data);
+        inorder(root.right);
     }
 
     public static void main(String[] args) {
 
-        /*
-                    3
-                  /   \
-                 5     1
-                / \   / \
-               6   2 0   8
-                  / \
-                 7   4
-        */
+        int[] nums = {-10, -3, 0, 5, 9};
+        Node root = buildTree(nums, 0, nums.length - 1);
+        System.out.println("Inorder Traversal:");
+        inorder(root);
 
-        // Creating the binary tree
-        Node root = new Node(3);
-
-        root.left = new Node(5);
-        root.right = new Node(1);
-
-        root.left.left = new Node(6);
-        root.left.right = new Node(2);
-
-        root.right.left = new Node(0);
-        root.right.right = new Node(8);
-
-        root.left.right.left = new Node(7);
-        root.left.right.right = new Node(4);
-
-        // Test Case 1: LCA of 5 and 8
-        Node p1 = root.left;
-        Node q1 = root.right.right;
-
-        Node ans1 = lowestCommonAncestor(root, p1, q1);
-
-        System.out.println("LCA of 5 and 8: " + ans1.data);
-
-
-        // Test Case 2: LCA of 7 and 2
-        Node p2 = root.left.right.left;
-        Node q2 = root.left.right;
-
-        Node ans2 = lowestCommonAncestor(root, p2, q2);
-
-        System.out.println("LCA of 7 and 2: " + ans2.data);
-
-
-        // Test Case 3: LCA of 8 and 1
-        Node p3 = root.right.right;
-        Node q3 = root.right;
-
-        Node ans3 = lowestCommonAncestor(root, p3, q3);
-
-        System.out.println("LCA of 8 and 1: " + ans3.data);
-
-
-        // Test Case 4: LCA of 6 and 4
-        Node p4 = root.left.left;
-        Node q4 = root.left.right.right;
-
-        Node ans4 = lowestCommonAncestor(root, p4, q4);
-
-        System.out.println("LCA of 6 and 4: " + ans4.data);
     }
 }
 
