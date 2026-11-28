@@ -5,7 +5,6 @@ public class ConstructBSTPreorderBruteForce {
     static class Node {
         int data;
         Node left, right;
-
         Node(int data) {
             this.data = data;
         }
@@ -13,7 +12,7 @@ public class ConstructBSTPreorderBruteForce {
 
     public static Node constructBST(int[] preorder) {
         if (preorder.length == 0) {
-            return null;
+            return null;                // Return null if we have processed all the elements in preOrder arr[].
         }
 
         Node root = new Node(preorder[0]);        // Set the first element as the root
@@ -34,7 +33,7 @@ public class ConstructBSTPreorderBruteForce {
         // Convert left ArrayList into int[]
         int[] leftArray = new int[left.size()];
         for (int i = 0; i < left.size(); i++) {
-            leftArray[i] = left.get(i);
+            leftArray[i] = left.get(i);      // Get the value from my ArrayList at index i and add it to my leftArray[0]
         }
 
         int[] rightArray = right.stream().mapToInt(Integer::intValue).toArray();
@@ -77,3 +76,9 @@ public class ConstructBSTPreorderBruteForce {
 
     }
 }
+/**
+ Let (n) be the number of nodes.
+ - Time Complexity: O(n^2) worst case.
+ - Auxiliary Space: O(n^2) in this implementation due to repeatedly creating temporary arrays and lists,
+   including recursion-related allocations. The recursion stack alone is O(n).
+ */
