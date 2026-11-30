@@ -9,50 +9,65 @@ public class Test {
             this.data = data;
         }
     }
-    Stack<Node> s = new Stack<>();
-    public Test (Node root){
-        pushLeft(root);
-    }
-    private void pushLeft (Node root){
-        while (root != null){
-            s.push(root);
-            root = root.left;
+    public static void getPredSucc(Node root, int key) {
+
+        Node current = root;
+        Node predecessor = null;
+        Node successor = null;
+
+        while (current != null) {
+            if (key < current.data) {
+                successor = current;   // set the larger root value as a potential IS
+                current = current.left;
+            } else if (key > current.data) {
+                predecessor = current;   // set the smaller root value as a potential IP
+                current = current.right; // Move right to find the IS.
+            } else {                     // basically key == root
+                if (current.left != null) {
+                    predecessor = rightMostNodeLeftSubtree(current.left);
+                }
+                if (current.right != null) {
+                    successor = leftMostNodeLeftSubtree(current.right);
+                }
+                break;
+            }
         }
-    }
-    public int next(){
-        Node ans = s.peek();
-        s.pop();
-
-        if(ans.right != null ){
-            pushLeft(ans.right);
+        if (predecessor != null){
+            System.out.println(predecessor.data);
         }
-        return ans.data;
-    }
-    public boolean hasNext(){
-        return !s.isEmpty();
-    }
-
-    public static void main(String[] args) {
-
-/*                7
-                /   \
-               3    15
-                  /    \
-                 9      20                  */
-
-        Node root = new Node(7);
-        root.left = new Node(3);
-        root.right = new Node(15);
-        root.right.left = new Node(9);
-        root.right.right = new Node(20);
-
-        // Create BST Iterator
-        Test iterator = new Test(root);
-
-        // Print elements in ascending order
-        while (iterator.hasNext()) {
-            System.out.print(iterator.next() + " -> ");
+        if (successor != null){
+            System.out.println(successor.data);
         }
-    }
 
+    }
+        public static Node rightMostNodeLeftSubtree(Node root) {
+            while (root.left != null){
+                root = root.right;
+            }
+            return root;
+        }
+        public static Node leftMostNodeLeftSubtree(Node root) {
+            while (root.right != null){
+                root = root.left;
+            }
+            return root;
+        }
+
+        public static void main(String[] args) {
+
+        Node root = new Node(8);
+        root.left = new Node(5);
+        root.right = new Node(12);
+        root.left.left = new Node(2);
+        root.left.right = new Node(6);
+        root.right.left = new Node(10);
+        root.right.right = new Node(14);
+
+        int key = 8;
+
+        getPredSucc(root, key);
+    }
 }
+
+
+
