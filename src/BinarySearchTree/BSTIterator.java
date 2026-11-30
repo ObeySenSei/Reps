@@ -22,31 +22,36 @@ public class BSTIterator {
     private void pushLeft(Node root) {
         while (root != null) {
             stack.push(root);
-            root = root.left;
+            root = root.left;                // 9.left == null, so stop
         }
     }
 
     // Return the next smallest element
     public int next() {
+        Node ans = stack.peek();
+        stack.pop();
 
-        Node curr = stack.pop();
-
-        if (curr.right != null) {
-            pushLeft(curr.right);
+        if (ans.right != null) {
+            pushLeft(ans.right);         // Push 9 - 7.right i.e 15
         }
 
-        return curr.data;
+        return ans.data;                      // Return 7
     }
 
     // Check whether more elements exist
     public boolean hasNext() {
-        return !stack.isEmpty();
+        return !stack.isEmpty();                // stack.size() > 0 ;  method runs till there are elements in the Stack
     }
 
     // Main method
     public static void main(String[] args) {
 
-        // Construct BST
+/*                7
+                /   \
+               3    15
+                  /    \
+                 9      20                  */
+
         Node root = new Node(7);
         root.left = new Node(3);
         root.right = new Node(15);
@@ -58,7 +63,7 @@ public class BSTIterator {
 
         // Print elements in ascending order
         while (iterator.hasNext()) {
-            System.out.println(iterator.next());
+            System.out.print(iterator.next() + " -> ");
         }
     }
 }
