@@ -8,22 +8,24 @@ public class test {
             this.data = data;
         }
     }
-    public static Node helper (int[] preOrder, int[] index, int upperbound){
-        if(index[0] >= preOrder.length|| preOrder[index[0]] > upperbound){
+    public static Node helper(int[] preorder, int[] index, int bound) {
+        if (index[0] == preorder.length || preorder[index[0]] > bound) {
             return null;
         }
-        Node root = new Node(preOrder[index[0]]);
+        Node root = new Node(preorder[index[0]]);
         index[0]++;
 
-        root.left = helper(preOrder, index, root.data);
-        root.right = helper(preOrder, index, upperbound);
+        root.left = helper(preorder, index, root.data);
+        root.right = helper(preorder, index, bound);
 
-        return root;
+        return root;         // return the main node at the end
     }
-    public static Node bstFromPreorder(int[] preorder) {
+    public static Node bstFromPreorder (int[] preorder) {
         int[] index = {0};
-        return helper(preorder,index,Integer.MAX_VALUE);
+        return helper(preorder, index, Integer.MAX_VALUE);
     }
+
+
     public static void inorder(Node root) {
         if (root == null) return;
         inorder(root.left);

@@ -20,7 +20,7 @@ public class ConstructBSTPreorderOptimized {
         // The index is now outside the valid range. So stop this recursive call and return null
 
         Node root = new Node(preorder[idx[0]]);          /// Create its node and increment the index
-        idx[0]++;
+        idx[0]++;                                             /// Only after creating the node do we increment the index !!
 
 
         root.left = helper(preorder, idx, root.data);   /// Construct the left subtree. Its values cannot exceed the current root's value.
@@ -33,6 +33,8 @@ public class ConstructBSTPreorderOptimized {
         int[] idx = {0};       // This creates an array containing one value. Every time we execute idx[0]++, the value changes 0,1,2,3,4...
         return helper(preorder, idx, Integer.MAX_VALUE);
     }
+    //  We are passing our int[] index array as an argument to the helper() method.  Index[0] - our current position in the preorder array
+    // index	Tracks our current position , Integer.MAX_VALUE	Initial upper boundary
 
     public static void inorder(Node root) {
         if (root == null) return;
@@ -88,6 +90,20 @@ public class ConstructBSTPreorderOptimized {
  - return null = Reject the current position.
  - idx[0]++ = Consume the current element.
  We only increment the index when we successfully create a node.
+
+
+ Why pass index as an array?
+ This is the important part.
+ Java passes arguments by value. However, when we pass an array, the copied value is its reference to the same array object.
+ Therefore, when we do: index[0]++;
+ We modify the same array that every recursive helper call accesses.
+
+ We pass the index as an integer array so that all recursive calls can share and modify the same traversal position.
+ This allows us to process the preorder array sequentially without manually returning an updated index from every recursive call.
+
+
+ If we had simply passed an ordinary int index = 0, each recursive call would receive its own copy of the integer.
+ Updating it wouldn't update the caller's variable.
 
 
  */
