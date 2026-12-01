@@ -51,20 +51,7 @@ public class Test {
 
     }
 
-    public static void main (String[] args){
-        Node root1 = new Node(3);
-        root1.left = new Node(1);
-        root1.right = new Node(5);
 
-        Node root2 = new Node(4);
-        root2.left = new Node(2);
-        root2.right = new Node(6);
-
-        ArrayList<Integer> result = mergeBST(root1,root2);
-        System.out.println(result);  // Check if the resultant array is sorted
-        Node balancedRoot = createBST(result ,0,result.size() - 1);
-        System.out.println(balancedRoot);
-    }
 
 }
 
