@@ -1,4 +1,5 @@
 package BinarySearchTree;
+import java.util.ArrayList;
 import java.util.Stack;
 
 public class Test {
@@ -9,64 +10,62 @@ public class Test {
             this.data = data;
         }
     }
-    public static void getPredSucc(Node root, int key) {
+    public static void inorder (Node root,ArrayList<Integer> list){
+        if(root==null) return;
 
-        Node current = root;
-        Node predecessor = null;
-        Node successor = null;
-
-        while (current != null) {
-            if (key < current.data) {
-                successor = current;   // set the larger root value as a potential IS
-                current = current.left;
-            } else if (key > current.data) {
-                predecessor = current;   // set the smaller root value as a potential IP
-                current = current.right; // Move right to find the IS.
-            } else {                     // basically key == root
-                if (current.left != null) {
-                    predecessor = rightMostNodeLeftSubtree(current.left);
-                }
-                if (current.right != null) {
-                    successor = leftMostNodeLeftSubtree(current.right);
-                }
-                break;
-            }
-        }
-        if (predecessor != null){
-            System.out.println(predecessor.data);
-        }
-        if (successor != null){
-            System.out.println(successor.data);
-        }
+        inorder(root.left, list);
+        list.add(root.data);
+        inorder(root.right,list);
 
     }
-        public static Node rightMostNodeLeftSubtree(Node root) {
-            while (root.left != null){
-                root = root.right;
+    public static ArrayList<Integer> mergeBST (Node root1, Node root2){
+
+        ArrayList<Integer> list = new ArrayList<>();
+        ArrayList<Integer> list2 = new ArrayList<>();
+        ArrayList<Integer> result = new ArrayList<>();
+
+        inorder(root1, list);   // Store the inorder traversals (sorted order of both lists)
+        inorder(root2, list2);
+
+        int i=0, j = 0;
+
+        while (i<list.size() && j<list2.size()){
+            if(list.get(i) < list2.get(j)){
+                result.add(list.get(i));
+                i++;
+            } else {
+                result.add(list2.get(j));
+                j++;
             }
-            return root;
         }
-        public static Node leftMostNodeLeftSubtree(Node root) {
-            while (root.right != null){
-                root = root.left;
-            }
-            return root;
+        // Store remaining elements from one of the empty lists.
+        while (i<list.size()){
+            result.add(list.get(i));
+            i++;
         }
+        while (j<list.size()){
+            result.add(list2.get(j));
+            j++;
+        }
+        return result;
 
-        public static void main(String[] args) {
-
-        Node root = new Node(8);
-        root.left = new Node(5);
-        root.right = new Node(12);
-        root.left.left = new Node(2);
-        root.left.right = new Node(6);
-        root.right.left = new Node(10);
-        root.right.right = new Node(14);
-
-        int key = 8;
-
-        getPredSucc(root, key);
     }
+
+    public static void main (String[] args){
+        Node root1 = new Node(3);
+        root1.left = new Node(1);
+        root1.right = new Node(5);
+
+        Node root2 = new Node(4);
+        root2.left = new Node(2);
+        root2.right = new Node(6);
+
+        ArrayList<Integer> result = mergeBST(root1,root2);
+        System.out.println(result);  // Check if the resultant array is sorted
+        Node balancedRoot = createBST(result ,0,result.size() - 1);
+        System.out.println(balancedRoot);
+    }
+
 }
 
 
