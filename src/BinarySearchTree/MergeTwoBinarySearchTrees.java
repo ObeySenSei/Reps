@@ -71,7 +71,26 @@ public class MergeTwoBinarySearchTrees {
         return root;
     }
 
+    public static void main(String[] args) {
 
+        Node root1 = new Node(3);   // First BST
+        root1.left = new Node(1);
+        root1.right = new Node(5);
+
+        Node root2 = new Node(4);   // Second BST
+        root2.left = new Node(2);
+        root2.right = new Node(6);
+
+        ArrayList<Integer> result = mergeBSTs(root1, root2);           // Merge both BSTs
+        System.out.println("Merged List in Sorted Order: " + result);  // Check if the resultant array is sorted
+
+        Node balancedRoot = createBalancedBST(result, 0, result.size() - 1);
+
+       /*  ArrayList<Integer> check = new ArrayList<>();
+           inorder(balancedRoot, check);
+
+           System.out.println("Balanced BST Inorder: " + check);  */
+    }
 }
 
 /**
